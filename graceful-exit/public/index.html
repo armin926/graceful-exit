@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>体面撤退指南 · 周五请假攻防战</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="stage">
+    <main class="phone" id="app">
+
+      <!-- 封面页 -->
+      <section class="screen screen-cover active" id="screen-cover">
+        <div class="cover-top-meta">
+          <span>档案编号 NO.01</span>
+          <span>周五 16:00</span>
+        </div>
+
+        <div class="cover-hero">
+          <div class="stamp-seal" aria-hidden="true">
+            <span>体面</span>
+            <span>撤退</span>
+          </div>
+          <p class="cover-kicker">职场生存实录 · 第一关</p>
+          <h1 class="cover-title">周五下午四点的<br />请假攻防战</h1>
+          <p class="cover-lead">
+            你抢到了 17:30 的高铁票，刚在钉钉上交了一份只写着“私事”的两小时请假条。三十秒后，端着保温杯的张总笑眯眯晃到了你工位旁边。
+          </p>
+        </div>
+
+        <div class="dossier-card">
+          <div class="dossier-row">
+            <span class="dossier-label">对手档案</span>
+            <span class="dossier-val">张总 · 笑面虎部门负责人</span>
+          </div>
+          <div class="dossier-row">
+            <span class="dossier-label">撤退目标</span>
+            <span class="dossier-val">5 回合内把溜走进度推至 100%</span>
+          </div>
+          <div class="dossier-row">
+            <span class="dossier-label">随身底牌</span>
+            <span class="dossier-val">假装接电话 ×1 ／ 捂肚子皱眉 ×1</span>
+          </div>
+        </div>
+
+        <div class="cover-actions">
+          <button class="btn-primary" id="btn-start">提交请假条，开始周旋</button>
+          <div class="cover-sub-actions">
+            <button class="btn-link" id="btn-open-codex-cover">结局图鉴 <span id="cover-codex-count">0/8</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 对话博弈页 -->
+      <section class="screen screen-game" id="screen-game">
+        <header class="chat-header">
+          <button class="icon-btn" id="btn-back-cover" title="返回封面" aria-label="返回封面">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="boss-meta">
+            <div class="boss-name-row">
+              <span class="boss-name">张总</span>
+              <span class="boss-role">部门负责人</span>
+            </div>
+            <div class="boss-status" id="boss-status">在线 · 端着保温杯站在你旁边</div>
+          </div>
+
+          <div class="header-right">
+            <span class="round-pill" id="round-pill">1/5</span>
+            <button class="icon-btn" id="btn-open-codex-game" title="结局图鉴" aria-label="结局图鉴">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- 极简三数值仪表盘 -->
+        <div class="hud-bar">
+          <div class="stat-item" data-stat="escape">
+            <div class="stat-head">
+              <span class="stat-label">溜走进度</span>
+              <span class="stat-num" id="val-escape">0%</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill fill-escape" id="bar-escape" style="width: 0%"></div>
+            </div>
+            <span class="stat-delta" id="delta-escape"></span>
+          </div>
+
+          <div class="stat-item" data-stat="suspicion">
+            <div class="stat-head">
+              <span class="stat-label">老板怀疑</span>
+              <span class="stat-num" id="val-suspicion">10%</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill fill-suspicion" id="bar-suspicion" style="width: 10%"></div>
+            </div>
+            <span class="stat-delta" id="delta-suspicion"></span>
+          </div>
+
+          <div class="stat-item" data-stat="dignity">
+            <div class="stat-head">
+              <span class="stat-label">我的体面</span>
+              <span class="stat-num" id="val-dignity">100%</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill fill-dignity" id="bar-dignity" style="width: 100%"></div>
+            </div>
+            <span class="stat-delta" id="delta-dignity"></span>
+          </div>
+        </div>
+
+        <!-- 聊天记录区 -->
+        <div class="chat-feed" id="chat-feed"></div>
+
+        <!-- 底部选项抽屉 -->
+        <div class="choice-dock" id="choice-dock">
+          <div class="trump-strip">
+            <span class="trump-title">救场底牌</span>
+            <div class="trump-btns">
+              <button class="trump-ticket" id="trump-call" data-trump="fake_call">
+                <span class="ticket-dot"></span>假装接电话
+              </button>
+              <button class="trump-ticket" id="trump-stomach" data-trump="stomach_ache">
+                <span class="ticket-dot"></span>捂肚子皱眉
+              </button>
+            </div>
+          </div>
+
+          <div class="error-banner hidden" id="error-banner">
+            <span id="error-text">网络开小差了</span>
+            <button class="btn-retry" id="btn-retry">重试</button>
+          </div>
+
+          <div class="choice-list" id="choice-list"></div>
+        </div>
+      </section>
+
+      <!-- 结局战绩页 -->
+      <section class="screen screen-ending" id="screen-ending">
+        <div class="ending-scroll">
+          <div class="report-paper" id="report-paper">
+            <div class="report-header">
+              <span>体面撤退指南 · 结案报告</span>
+              <span id="ending-code">END-01</span>
+            </div>
+
+            <div class="report-title-wrap">
+              <div class="ending-stamp" id="ending-stamp">完美撤退</div>
+              <p class="ending-category" id="ending-category">完美结局</p>
+              <h2 class="ending-title" id="ending-title">《摸鱼宗师》</h2>
+            </div>
+
+            <div class="report-boss-last" id="ending-boss-last"></div>
+
+            <div class="report-verdict-box">
+              <span class="verdict-label">本局复盘</span>
+              <p class="verdict-text" id="ending-verdict"></p>
+            </div>
+
+            <div class="report-stats">
+              <div class="r-stat">
+                <span class="r-stat-val" id="end-val-escape">100%</span>
+                <span class="r-stat-lab">溜走进度</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-val" id="end-val-suspicion">25%</span>
+                <span class="r-stat-lab">老板怀疑</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-val" id="end-val-dignity">85%</span>
+                <span class="r-stat-lab">剩余体面</span>
+              </div>
+            </div>
+
+            <div class="report-footer">
+              <span>已解锁结局 <strong id="ending-codex-progress">1/8</strong></span>
+              <span>周五 16:00 特别行动</span>
+            </div>
+          </div>
+
+          <div class="ending-actions">
+            <button class="btn-primary" id="btn-save-poster">保存战绩海报</button>
+            <div class="ending-sub-row">
+              <button class="btn-secondary" id="btn-replay">再请一次假</button>
+              <button class="btn-secondary" id="btn-open-codex-end">查看结局图鉴</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结局图鉴弹窗 -->
+      <div class="modal-backdrop hidden" id="codex-modal">
+        <div class="modal-sheet">
+          <div class="modal-head">
+            <div>
+              <h3>结局图鉴</h3>
+              <p class="modal-sub" id="codex-modal-sub">已解锁 0 / 8 个结局</p>
+            </div>
+            <button class="icon-btn" id="btn-close-codex" aria-label="关闭">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="codex-list" id="codex-list"></div>
+        </div>
+      </div>
+
+      <!-- 隐藏画布用于导出高分海报 -->
+      <canvas id="poster-canvas" width="750" height="1120" class="hidden"></canvas>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
